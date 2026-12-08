@@ -308,27 +308,6 @@
       lines.push("");
       lines.push("_Sent from the wedding invitation_");
 
-      // Save wish locally for Owner View if a message was provided
-      if (message) {
-        try {
-          var saved = JSON.parse(localStorage.getItem("salman_shaheera_wishes_data") || "[]");
-          saved.push({
-            id: "local_" + Date.now(),
-            name: name + (attending ? " (" + count + (count === 1 ? " guest" : " guests") + ")" : " (Unable to attend)"),
-            message: message.slice(0, 500),
-            timestamp: Date.now()
-          });
-          localStorage.setItem("salman_shaheera_wishes_data", JSON.stringify(saved));
-          window.dispatchEvent(new Event("wishes:updated"));
-        } catch (err) {}
-      }
-
-      var successEl = document.getElementById("wishesSuccessMsg");
-      if (successEl) {
-        successEl.classList.add("is-visible");
-        setTimeout(function () { successEl.classList.remove("is-visible"); }, 5000);
-      }
-
       var text = encodeURIComponent(lines.join("\n"));
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + text, "_blank");
     });

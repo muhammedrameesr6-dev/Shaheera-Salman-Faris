@@ -8,9 +8,11 @@
 
 <!-- Open Graph / WhatsApp preview -->
 <meta property="og:type"        content="website">
+<meta property="og:url"         content="https://shaheera-salmanfaris.vercel.app/">
 <meta property="og:title"       content="Shaheera &amp; Salman Faris — Wedding Invitation">
 <meta property="og:description" content="Cordially invite your esteemed presence with family to grace the wedding of Shaheera &amp; Salman Faris — 9 &amp; 10 January 2027, Kannur.">
-<meta property="og:image"       content="assets/og.jpg?v=2">
+<meta property="og:image"       content="https://shaheera-salmanfaris.vercel.app/assets/og.jpg?v=2">
+<meta property="og:image:secure_url" content="https://shaheera-salmanfaris.vercel.app/assets/og.jpg?v=2">
 <meta property="og:image:width"  content="1683">
 <meta property="og:image:height" content="935">
 <meta property="og:image:type"   content="image/jpeg">
@@ -19,7 +21,7 @@
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Shaheera &amp; Salman Faris — Wedding Invitation">
 <meta name="twitter:description" content="Cordially invite your esteemed presence with family to grace the wedding of Shaheera &amp; Salman Faris — 9 &amp; 10 January 2027, Kannur.">
-<meta name="twitter:image"       content="assets/og.jpg?v=2">
+<meta name="twitter:image"       content="https://shaheera-salmanfaris.vercel.app/assets/og.jpg?v=2">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
 
@@ -396,12 +398,11 @@
         <h2 class="section-title">RSVP &amp; Wishes</h2>
         <div class="divider divider--small"><span></span><i></i><span></span></div>
         <p class="rsvp__sub" style="margin-top: 0.75rem;">
-          Confirm your presence via WhatsApp or call
-          <a href="tel:+917510632597" style="color: var(--gold); text-decoration: none; font-weight: 600;">+91 751 063 2597</a>
+          Please confirm your presence &amp; send your wishes via WhatsApp
         </p>
       </div>
 
-      <!-- Unified RSVP & Wishes Form Card -->
+      <!-- Unified WhatsApp RSVP & Wishes Form Card -->
       <div class="wishes-form-container">
         <form class="wishes-form" id="rsvpForm" novalidate>
           <div class="rsvp__attendance">
@@ -437,40 +438,9 @@
           </div>
 
           <button type="submit" class="wishes-submit-btn">
-            <i class="fab fa-whatsapp"></i> <span>SEND RSVP &amp; WISH</span>
+            <i class="fab fa-whatsapp"></i> <span>SEND RSVP &amp; WISH ON WHATSAPP</span>
           </button>
         </form>
-
-        <div id="wishesSuccessMsg" class="wishes-success-msg">
-          <i class="fas fa-check-circle" style="color:var(--emerald); margin-right:6px;"></i>
-          Thank you! Your RSVP &amp; wish have been recorded for Shaheera &amp; Salman Faris.
-        </div>
-
-        <div class="owner-access-wrap">
-          <button type="button" id="ownerLoginBtn" class="owner-login-btn">
-            <i class="fas fa-lock"></i> <span>Owner View</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Wishes Display (Revealed for Owner View) -->
-      <div class="wishes-display" id="wishesDisplay" style="display: none;">
-        <div class="wishes-blessing-header">
-          <span class="section-eyebrow">— WISHES &amp; BLESSINGS —</span>
-          <h3 class="wishes-display-title">Words From Loved Ones</h3>
-          <div class="wishes-count">
-            <i class="fas fa-heart"></i> <span id="wishesCount">0</span> BLESSINGS RECEIVED
-          </div>
-          <div class="wishes-admin-badge" id="wishesAdminBadge" style="display: none;">
-            <i class="fas fa-user-shield"></i> Admin Mode — tap the trash icon to delete a wish
-          </div>
-        </div>
-
-        <div class="wishes-list" id="wishesList"></div>
-
-        <div class="wishes-view-more" id="viewMoreContainer" style="display: none;">
-          <button type="button" class="view-more-btn" id="viewMoreBtn">View More Wishes</button>
-        </div>
       </div>
 
       <!-- Compact Venue & Directions Button -->
