@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Create Personalized Invite — Shaheera &amp; Salman Faris</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="preload" href="../assets/fonts/EdwardianScriptITC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .invite-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.25rem;
+    position: relative;
+  }
+
+  .invite-card {
+    width: 100%;
+    max-width: 620px;
+    background: #fff;
+    border: 1px solid var(--gold-pale);
+    border-radius: 20px;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    box-shadow: 0 20px 50px rgba(29, 48, 38, 0.08);
+    position: relative;
+  }
+
+  .invite-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .invite-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.5rem;
+  }
+
+  .invite-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 500;
+    color: var(--emerald-deep);
+    margin: 0 0 0.6rem;
+  }
+
+  .invite-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .invite-field {
+    margin-bottom: 1.4rem;
+  }
+
+  .invite-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--emerald-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .invite-input {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--gold-pale);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .invite-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(169, 129, 47, 0.14);
+  }
+
+  .invite-input.is-error {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+  }
+
+  .invite-error-msg {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    color: #c0392b;
+    margin: 0.4rem 0 0;
+    display: none;
+  }
+
+  .invite-error-msg.is-visible {
+    display: block;
+  }
+
+  /* Live Preview Card (matches opening gate aesthetic) */
+  .preview-box {
+    background: linear-gradient(160deg, #16251d 0%, #1d3026 55%, #121e17 100%);
+    border: 1px solid rgba(203, 169, 104, 0.45);
+    border-radius: 14px;
+    padding: 1.8rem 1.25rem;
+    text-align: center;
+    margin-bottom: 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .preview-box::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(203, 169, 104, 0.22);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+
+  .preview-tag {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(231, 216, 174, 0.65);
+    margin: 0 0 0.85rem;
+  }
+
+  .preview-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0 0 0.35rem;
+  }
+
+  .preview-names {
+    font-family: var(--font-script-hero);
+    font-size: clamp(2.1rem, 6vw, 2.9rem);
+    color: var(--gold-pale);
+    line-height: 1.15;
+    margin: 0 0 0.45rem;
+  }
+
+  .preview-names .amp {
+    color: var(--gold-soft);
+    font-size: 0.8em;
+    margin: 0 0.15em;
+  }
+
+  .preview-date {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.28em;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 1rem;
+  }
+
+  .preview-guest-greeting {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.98rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0 0 0.2rem;
+  }
+
+  .preview-guest-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--gold-pale);
+    text-shadow: 0 2px 14px rgba(203, 169, 104, 0.35);
+    margin: 0;
+    min-height: 1.6em;
+    word-break: break-word;
+  }
+
+  .preview-guest-name.is-placeholder {
+    opacity: 0.45;
+    font-style: italic;
+  }
+
+  /* Generated URL bar */
+  .url-preview {
+    background: var(--paper);
+    border: 1px dashed rgba(169, 129, 47, 0.45);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--emerald-deep);
+    word-break: break-all;
+    margin-bottom: 1.4rem;
+    text-align: center;
+  }
+
+  /* Action Buttons */
+  .invite-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .invite-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+    text-decoration: none;
+  }
+
+  .invite-btn:active {
+    transform: scale(0.98);
+  }
+
+  .invite-btn--copy {
+    background: transparent;
+    color: var(--emerald-deep);
+    border: 1.5px solid var(--emerald-deep);
+  }
+
+  .invite-btn--copy:hover {
+    background: var(--emerald-deep);
+    color: var(--paper);
+  }
+
+  .invite-btn--copy.is-copied {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #fff;
+  }
+
+  .invite-btn--wa {
+    background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+    color: var(--gold-pale);
+    border: 1.5px solid var(--emerald-deep);
+    box-shadow: 0 8px 22px rgba(29, 48, 38, 0.18);
+  }
+
+  .invite-btn--wa:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(29, 48, 38, 0.24);
+  }
+
+  .invite-footer-link {
+    margin-top: 1.4rem;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+
+  .invite-footer-link a {
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+  }
+
+  .invite-footer-link a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 540px) {
+    .invite-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="invite-page">
+  <div class="invite-card">
+    <div class="invite-header">
+      <p class="invite-eyebrow">Personalized Invitation</p>
+      <h1 class="invite-title">Guest Link Generator</h1>
+      <div class="divider divider--small"><span></span><i></i><span></span></div>
+      <p class="invite-subtitle">Enter your guest's name to create a personalized wedding invitation link.</p>
+    </div>
+
+    <div class="invite-field">
+      <label class="invite-label" for="guestNameInput">Guest Name</label>
+      <input
+        type="text"
+        id="guestNameInput"
+        class="invite-input"
+        placeholder="e.g., Rahul & Family"
+        autocomplete="off"
+        autofocus
+      />
+      <p class="invite-error-msg" id="guestErrorMsg">Please enter a guest name first.</p>
+    </div>
+
+    <div class="preview-box" aria-label="Live card preview">
+      <p class="preview-tag">Live Opening Card Preview</p>
+      <p class="preview-eyebrow">The Wedding Of</p>
+      <p class="preview-names">Shaheera <span class="amp">&amp;</span> Salman Faris</p>
+      <p class="preview-date">09 · 01 · 2027</p>
+      <p class="preview-guest-greeting">Cordially Invites You</p>
+      <p class="preview-guest-name is-placeholder" id="previewGuestName">Rahul &amp; Family</p>
+    </div>
+
+    <div class="url-preview" id="urlPreview"></div>
+
+    <div class="invite-actions">
+      <button type="button" class="invite-btn invite-btn--copy" id="copyLinkBtn">
+        <i class="far fa-copy"></i>
+        <span id="copyBtnLabel">Copy Link</span>
+      </button>
+      <button type="button" class="invite-btn invite-btn--wa" id="shareWaBtn">
+        <i class="fab fa-whatsapp"></i>
+        <span>Share on WhatsApp</span>
+      </button>
+    </div>
+
+    <p class="invite-footer-link">
+      <a href="../" id="openPreviewLink">Open Invitation Preview &rarr;</a>
+    </p>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var input = document.getElementById("guestNameInput");
+  var errorMsg = document.getElementById("guestErrorMsg");
+  var previewName = document.getElementById("previewGuestName");
+  var urlPreview = document.getElementById("urlPreview");
+  var copyBtn = document.getElementById("copyLinkBtn");
+  var copyLabel = document.getElementById("copyBtnLabel");
+  var waBtn = document.getElementById("shareWaBtn");
+  var openPreviewLink = document.getElementById("openPreviewLink");
+
+  var baseUrl = window.location.origin;
+  var copyTimer = null;
+
+  function getGuestName() {
+    return (input.value || "").trim();
+  }
+
+  function buildUrl(name) {
+    if (!name) return baseUrl + "/";
+    return baseUrl + "/?to=" + encodeURIComponent(name);
+  }
+
+  function updateUI() {
+    var name = getGuestName();
+    var url = buildUrl(name);
+
+    if (name) {
+      previewName.textContent = name;
+      previewName.classList.remove("is-placeholder");
+      input.classList.remove("is-error");
+      errorMsg.classList.remove("is-visible");
+    } else {
+      previewName.textContent = "Rahul & Family";
+      previewName.classList.add("is-placeholder");
+    }
+
+    urlPreview.textContent = url;
+    openPreviewLink.href = name ? "../?to=" + encodeURIComponent(name) : "../";
+  }
+
+  function requireName() {
+    var name = getGuestName();
+    if (!name) {
+      input.classList.add("is-error");
+      errorMsg.classList.add("is-visible");
+      input.focus();
+      return null;
+    }
+    return name;
+  }
+
+  function setCopiedState() {
+    copyBtn.classList.add("is-copied");
+    copyLabel.textContent = "Copied!";
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyBtn.classList.remove("is-copied");
+      copyLabel.textContent = "Copy Link";
+    }, 2200);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var name = requireName();
+    if (!name) return;
+    var url = buildUrl(name);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(setCopiedState, function () {
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      setCopiedState();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  waBtn.addEventListener("click", function () {
+    var name = requireName();
+    if (!name) return;
+    var url = buildUrl(name);
+
+    var lines = [
+      "Assalamu Alaikum *" + name + "* \uD83C\uDF39",
+      "",
+      "With great joy, our families cordially invite you to the wedding of *Shaheera & Salman Faris*.",
+      "",
+      "\uD83D\uDCC5 *Nikkah:* Saturday, 9 January 2027 · 04:00 PM at Talap Jumah Masjid",
+      "\uD83C\uDF89 *Reception:* Sunday, 10 January 2027 · 12:00 PM to 2:00 PM at Achutha Serviced Villa, Kannur",
+      "",
+      "Your presence will make our day more special.",
+      "",
+      "\uD83D\uDC8C *Open your personal invitation:*",
+      url
+    ];
+
+    var waUrl = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(waUrl, "_blank", "noopener");
+  });
+
+  input.addEventListener("input", updateUI);
+  updateUI();
+})();
+</script>
+</body>
+</html>

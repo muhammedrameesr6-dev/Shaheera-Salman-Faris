@@ -427,6 +427,21 @@ document.addEventListener("DOMContentLoaded", initFloatingFlowers);
   buildLetters("gateName1", "Shaheera", 1.9);
   buildLetters("gateName2", "Salman Faris", 2.6);
 
+  // Personalized guest name from ?to= query parameter
+  (function initGateGuest() {
+    var guestWrap = document.getElementById("gateGuest");
+    var guestNameEl = document.getElementById("gateGuestName");
+    if (!guestWrap || !guestNameEl) return;
+    var params = new URLSearchParams(window.location.search);
+    var toName = (params.get("to") || "").trim();
+    if (!toName) {
+      guestWrap.setAttribute("hidden", "");
+      return;
+    }
+    guestNameEl.textContent = toName;
+    guestWrap.removeAttribute("hidden");
+  })();
+
   // After all letters have landed, add the subtle heartbeat glow
   var namesEl = document.querySelector(".gate__names");
   if (namesEl && !reduced) {
