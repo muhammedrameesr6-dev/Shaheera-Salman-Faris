@@ -384,60 +384,7 @@
     </div>
   </section>
 
-  <!-- ============ RSVP ============ -->
-  <section class="section rsvp" id="rsvp">
-    <div class="rsvp__head reveal">
-      <p class="eyebrow">Kindly Respond</p>
-      <h2 class="section-title">RSVP</h2>
-      <div class="divider divider--small"><span></span><i></i><span></span></div>
-      <p class="rsvp__sub">
-        Please confirm your presence via WhatsApp or call
-        <a href="tel:+917510632597" style="color: var(--gold); text-decoration: none; font-weight: 600;">+91 751 063 2597</a>
-      </p>
-    </div>
-
-    <form class="rsvp__form reveal" id="rsvpForm" novalidate>
-      <div class="rsvp__attendance">
-        <p class="rsvp__attendance-legend">Will you be joining us?</p>
-        <label class="rsvp__attend-btn is-selected" id="btnYes">
-          <input type="radio" name="attendance" value="yes" checked />
-          <span class="rsvp__attend-icon">✓</span>
-          <span>Joyfully Accepts</span>
-        </label>
-        <label class="rsvp__attend-btn" id="btnNo">
-          <input type="radio" name="attendance" value="no" />
-          <span class="rsvp__attend-icon">✕</span>
-          <span>Regretfully Declines</span>
-        </label>
-      </div>
-
-      <div class="rsvp__field">
-        <label class="rsvp__label" for="rsvpName">Your Name</label>
-        <input class="rsvp__input" type="text" id="rsvpName" placeholder="Enter your full name" required autocomplete="name" />
-      </div>
-
-      <div class="rsvp__field">
-        <label class="rsvp__label" for="rsvpCount">Number of Guests</label>
-        <div class="rsvp__counter">
-          <button class="rsvp__counter-btn" type="button" id="rsvpMinus" aria-label="Decrease guests">−</button>
-          <input class="rsvp__counter-input" type="number" id="rsvpCount" value="1" min="1" max="10" readonly />
-          <button class="rsvp__counter-btn" type="button" id="rsvpPlus" aria-label="Increase guests">+</button>
-        </div>
-      </div>
-
-      <div class="rsvp__field">
-        <label class="rsvp__label" for="rsvpMessage">Message <span class="rsvp__optional">(optional)</span></label>
-        <textarea class="rsvp__input rsvp__textarea" id="rsvpMessage" placeholder="Any note or blessing for the couple..."></textarea>
-      </div>
-
-      <button class="rsvp__submit" type="submit">
-        <i class="fab fa-whatsapp"></i>
-        <span>Send RSVP on WhatsApp</span>
-      </button>
-    </form>
-  </section>
-
-  <!-- ============ WISHES WALL ("SEND YOUR LOVE") ============ -->
+  <!-- ============ RSVP & WISHES WALL ============ -->
   <section class="section wishes-section" id="wishes-wall">
     <div class="wishes-content reveal">
 
@@ -445,31 +392,58 @@
         <div class="wishes-monogram" aria-hidden="true">
           <span class="monogram-text">S &amp; S</span>
         </div>
-        <span class="section-eyebrow">— SEND YOUR LOVE —</span>
-        <h2 class="section-title">Wishes Wall</h2>
+        <span class="section-eyebrow">— KINDLY RESPOND &amp; SEND YOUR LOVE —</span>
+        <h2 class="section-title">RSVP &amp; Wishes</h2>
         <div class="divider divider--small"><span></span><i></i><span></span></div>
+        <p class="rsvp__sub" style="margin-top: 0.75rem;">
+          Confirm your presence via WhatsApp or call
+          <a href="tel:+917510632597" style="color: var(--gold); text-decoration: none; font-weight: 600;">+91 751 063 2597</a>
+        </p>
       </div>
 
-      <!-- Wishes Form Card -->
+      <!-- Unified RSVP & Wishes Form Card -->
       <div class="wishes-form-container">
-        <form class="wishes-form" id="wishesForm">
-          <div class="wishes-form-group">
-            <input type="text" id="wishesName" placeholder="Your name" class="wishes-input" required autocomplete="name" />
+        <form class="wishes-form" id="rsvpForm" novalidate>
+          <div class="rsvp__attendance">
+            <p class="rsvp__attendance-legend">Will you be joining us?</p>
+            <label class="rsvp__attend-btn is-selected" id="btnYes">
+              <input type="radio" name="attendance" value="yes" checked />
+              <span class="rsvp__attend-icon">✓</span>
+              <span>Joyfully Accepts</span>
+            </label>
+            <label class="rsvp__attend-btn" id="btnNo">
+              <input type="radio" name="attendance" value="no" />
+              <span class="rsvp__attend-icon">✕</span>
+              <span>Regretfully Declines</span>
+            </label>
+          </div>
+
+          <div class="rsvp__field">
+            <label class="rsvp__label" for="rsvpCount">Number of Guests</label>
+            <div class="rsvp__counter" style="margin: 0 auto;">
+              <button class="rsvp__counter-btn" type="button" id="rsvpMinus" aria-label="Decrease guests">−</button>
+              <input class="rsvp__counter-input" type="number" id="rsvpCount" value="1" min="1" max="10" readonly />
+              <button class="rsvp__counter-btn" type="button" id="rsvpPlus" aria-label="Increase guests">+</button>
+            </div>
           </div>
 
           <div class="wishes-form-group">
-            <textarea id="wishesMessage" placeholder="Write a prayer, blessing, or warm wish for Shaheera &amp; Salman Faris..."
-              class="wishes-textarea" rows="4" required></textarea>
+            <input type="text" id="rsvpName" placeholder="Your name" class="wishes-input" required autocomplete="name" />
+          </div>
+
+          <div class="wishes-form-group">
+            <textarea id="rsvpMessage" placeholder="Write a prayer, blessing, or warm wish for Shaheera &amp; Salman Faris..."
+              class="wishes-textarea" rows="4"></textarea>
           </div>
 
           <button type="submit" class="wishes-submit-btn">
-            <span>SEND WISH</span> <i class="fas fa-heart"></i>
+            <i class="fab fa-whatsapp"></i> <span>SEND RSVP &amp; WISH</span>
           </button>
         </form>
 
         <div id="wishesSuccessMsg" class="wishes-success-msg">
           <i class="fas fa-check-circle" style="color:var(--emerald); margin-right:6px;"></i>
-          Thank you! Your heartfelt wish has been sent to Shaheera &amp; Salman Faris.
+          Thank you! Your RSVP &amp; wish have been recorded for Shaheera &amp; Salman Faris.
         </div>
 
         <div class="owner-access-wrap">
